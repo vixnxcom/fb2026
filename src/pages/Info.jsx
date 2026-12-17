@@ -10,7 +10,7 @@ const pages = {
             ['How do I pay?', 'Send your order on WhatsApp and we will confirm the total and payment details. Online payment is coming soon.'],
             ['Will it work with my device?', 'Send us your device model before ordering and we will check.'],
         ]],
-    'shipping-policy': ['Delivery policy', [['Fees and timing', 'We confirm the delivery fee, coverage and expected timing for your location before you pay.']]],
+    'shipping-policy': ['Delivery policy', [['Delivery times', 'Same-day delivery is available for Abuja residents. Next-day shipping is available for customers elsewhere within Nigeria. Delivery fees are confirmed before payment.']]],
     'returns-policy': ['Returns and refunds', [['Before you pay', 'Our full returns and warranty terms are being finalised. Ask us for the terms that apply to your order before you pay.']]],
     'privacy-policy': ['Privacy policy', [
             ['Your cart', 'Your cart is saved in your own browser.'],

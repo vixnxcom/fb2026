@@ -15,3 +15,10 @@ body { @apply bg-cream text-ink font-sans antialiased; }
   .h1 { @apply text-3xl font-extrabold tracking-tight text-forest sm:text-4xl; }
   .h2 { @apply text-2xl font-extrabold tracking-tight text-forest; }
 }
+
+.delivery-marquee { overflow: hidden; }
+.delivery-marquee-track { display: flex; width: max-content; animation: delivery-marquee-scroll 24s linear infinite; }
+.delivery-marquee-group { display: flex; flex: none; align-items: center; gap: 0.8rem; padding-right: 1.6rem; white-space: nowrap; font-size: 0.8rem; font-weight: 700; color: var(--color-forest); }
+.delivery-marquee-dot { width: 0.35rem; height: 0.35rem; flex: none; border-radius: 9999px; background: #e80082; }
+@keyframes delivery-marquee-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .delivery-marquee-track { animation: none; } }

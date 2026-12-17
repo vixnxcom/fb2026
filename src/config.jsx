@@ -4,6 +4,6 @@ export const config = {
     whatsapp: (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, ''),
     email: '',
     phone: '',
-    announcement: 'Delivery within Nigeria. Order on WhatsApp.',
+    announcement: 'Limited offer for new customers: 50% off all capacities!',
     social: { Instagram: '', TikTok: '', Facebook: '' },
 };

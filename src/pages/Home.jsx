@@ -9,7 +9,7 @@ const benefits = [
   ['Four-in-one', 'Four connector types on a single drive.'],
   ['Convenient', 'Move files between compatible devices.'],
   ['Portable', 'Carry your storage with you.'],
-  ['Your size', '128GB, 1TB or 2TB.'],
+  ['Your size', '256GB, 1TB or 2TB.'],
 ];
 
 const steps = [
@@ -24,6 +24,21 @@ export default function Home() {
 
   return (
     <>
+      <div className="wrap pt-3">
+          <div className="delivery-marquee  bg-[#fff] py-3" aria-label="Same-day delivery is available for Abuja residents. Next-day shipping is available for customers elsewhere in Nigeria.">
+            <p className="sr-only">Same-day delivery available for Abuja residents. Next-day shipping available for customers elsewhere within Nigeria.</p>
+            <div className="delivery-marquee-track" aria-hidden="true">
+              {Array.from({ length: 2 }, (_, index) => (
+                <div className="delivery-marquee-group" key={index}>
+                  <span>Same-day delivery available for Abuja residents</span>
+                  <span className="delivery-marquee-dot" />
+                  <span>Next-day shipping available for customers elsewhere in Nigeria</span>
+                </div>
+              ))}
+            </div>
+          </div>
+      </div>
+
       <section className="wrap grid items-center gap-8 py-10 md:grid-cols-2 md:py-16">
         <div>
           <p className="text-xs font-bold tracking-[0.2em] text-forest/60">SMART STORAGE</p>
@@ -36,9 +51,10 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/shop" className="btn-primary">Shop now</Link>
             <a href={waLink(`Hello ${config.brand}, I am interested in the ${product.name}.`)} target="_blank" rel="noreferrer" className="btn-outline">
-              Ask on WhatsApp
+              Order on WhatsApp
             </a>
           </div>
+
         </div>
         <ProductImage product={product} image={product.heroImage} />
       </section>
@@ -78,7 +94,7 @@ export default function Home() {
         <h2 className="h2">Why shop with us</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-3">
           <li>✓ Order directly on WhatsApp</li>
-          <li>✓ Delivery within Nigeria, subject to coverage</li>
+          <li>✓ Same-day delivery in Abuja; next-day shipping elsewhere in Nigeria</li>
           <li>✓ Help before and after you order</li>
         </ul>
       </section>
