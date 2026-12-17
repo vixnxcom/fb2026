@@ -3,13 +3,14 @@ import { products } from '../catalog';
 import { config } from '../config';
 import { waLink, useTitle } from '../lib';
 import { ProductCard, ProductImage } from '../ui';
-import { capacity, connect, transfer } from '../assets/index.js';
+import { capacity, connect, transfer, four, convenient, portable, size, affordable } from '../assets/index.js';
 
 const benefits = [
-  ['Four-in-one', 'Four connector types on a single drive.'],
-  ['Convenient', 'Move files between compatible devices.'],
-  ['Portable', 'Carry your storage with you.'],
-  ['Your size', '256GB, 1TB or 2TB.'],
+  { title: 'Affordable', description: 'Expand storage without buying a new device.', image: affordable },
+  { title: 'Four-in-one', description: 'Four connector types on a single drive.', image: four },
+  { title: 'Convenient', description: 'Move files between compatible devices.', image: convenient },
+  { title: 'Portable', description: 'Carry your storage with you.', image: portable },
+  { title: 'Your size', description: '256GB, 1TB or 2TB.', image: size },
 ];
 
 const steps = [
@@ -52,11 +53,10 @@ export default function Home() {
       </section>
 
       <section className="mt-14 bg-[#000000] py-6">
-        <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map(([title, description]) => (
-            <div className="card" key={title}>
-              <h3 className="font-extrabold text-forest">{title}</h3>
-              <p className="mt-1 text-sm">{description}</p>
+        <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {benefits.map(({ title, description, image }) => (
+            <div className="overflow-hidden rounded-2xl bg-white" key={title}>
+              <img src={image} alt={title} className="block aspect-[3/2] h-full w-full object-cover" loading="lazy" />
             </div>
           ))}
         </div>
