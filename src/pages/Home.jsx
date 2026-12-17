@@ -24,21 +24,6 @@ export default function Home() {
 
   return (
     <>
-      <div className="wrap pt-3">
-          <div className="delivery-marquee  bg-[#fff] py-3" aria-label="Same-day delivery is available for Abuja residents. Next-day shipping is available for customers elsewhere in Nigeria.">
-            <p className="sr-only">Same-day delivery available for Abuja residents. Next-day shipping available for customers elsewhere within Nigeria.</p>
-            <div className="delivery-marquee-track" aria-hidden="true">
-              {Array.from({ length: 2 }, (_, index) => (
-                <div className="delivery-marquee-group" key={index}>
-                  <span>Same-day delivery available for Abuja residents</span>
-                  <span className="delivery-marquee-dot" />
-                  <span>Next-day shipping available for customers elsewhere in Nigeria</span>
-                </div>
-              ))}
-            </div>
-          </div>
-      </div>
-
       <section className="wrap grid items-center gap-8 py-10 md:grid-cols-2 md:py-16">
         <div>
           <p className="text-xs font-bold tracking-[0.2em] text-forest/60">SMART STORAGE</p>
@@ -66,13 +51,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {benefits.map(([title, description]) => (
-          <div className="card" key={title}>
-            <h3 className="font-extrabold text-forest">{title}</h3>
-            <p className="mt-1 text-sm">{description}</p>
-          </div>
-        ))}
+      <section className="mt-14 bg-[#000000] py-6">
+        <div className="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map(([title, description]) => (
+            <div className="card" key={title}>
+              <h3 className="font-extrabold text-forest">{title}</h3>
+              <p className="mt-1 text-sm">{description}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="wrap mt-14">
