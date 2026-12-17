@@ -1,9 +1,11 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Play } from 'lucide-react';
 import { products } from '../catalog';
 import { config } from '../config';
 import { waLink, useTitle } from '../lib';
 import { ProductCard, ProductImage } from '../ui';
-import { capacity, connect, transfer, four, convenient, portable, size, affordable } from '../assets/index.js';
+import { capacity, connect, transfer, four, convenient, portable, size, affordable, otgVideo, videoThumbnail } from '../assets/index.js';
 
 const benefits = [
   { title: 'Affordable', description: 'Expand storage without buying a new device.', image: affordable },
@@ -22,6 +24,8 @@ const steps = [
 export default function Home() {
   useTitle('4-in-1 OTG Flash Drive Nigeria');
   const product = products[0];
+  const videoRef = useRef(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   return (
     <>
@@ -43,6 +47,27 @@ export default function Home() {
 
         </div>
         <ProductImage product={product} image={product.heroImage} />
+      </section>
+
+      <section className="wrap grid items-center gap-8 py-8 md:grid-cols-2">
+        <div className="relative overflow-hidden rounded-2xl bg-black shadow-lg">
+          <video ref={videoRef} controls playsInline preload="metadata" poster={videoThumbnail} onPlay={() => setVideoPlaying(true)} onPause={() => setVideoPlaying(false)} onEnded={() => setVideoPlaying(false)} className="block aspect-square w-full bg-black object-cover" aria-label="Watch the OTG drive video">
+            <source src={otgVideo} type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+          {!videoPlaying && (
+            <div className="pointer-events-none absolute inset-0 grid place-items-center">
+              <button type="button" onClick={() => videoRef.current?.play()} className="pointer-events-auto grid size-20 place-items-center rounded-full border-2 border-white/90 bg-black/55 text-white shadow-xl backdrop-blur-sm transition hover:scale-105 hover:bg-[#e80082]/90" aria-label="Play OTG drive video">
+                <Play size={32} fill="currentColor" className="ml-1" />
+              </button>
+            </div>
+          )}
+        </div>
+        <div>
+          <p className="text-xs font-bold tracking-[0.2em] text-forest/60">PRODUCT VIDEO</p>
+          <h2 className="h2 mt-3">See the OTG drive in action</h2>
+          <p className="mt-4 max-w-md text-lg">Watch how the drive helps add storage and move files between compatible devices.</p>
+        </div>
       </section>
 
       <section className="wrap">
