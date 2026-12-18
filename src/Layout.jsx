@@ -1,3 +1,4 @@
+import brandLogo from './assets/floffybonny-logo.jpeg';
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
@@ -21,8 +22,7 @@ export default function Layout() {
             { className: "bg-forest px-4 py-2 text-center text-xs font-medium text-cream", children: config.announcement }),
              _jsxs("header", { className: "sticky top-0 z-20 border-b border-forest/10 bg-cream/95 backdrop-blur",
                  children: [_jsxs("div", { className: "wrap flex h-16 items-center justify-between",
-                     children: [_jsx(Link, { to: "/", className: "text-lg font-extrabold text-forest", 
-                        children: config.brand }), _jsx("nav", { className: "hidden gap-8 md:flex", children: links }),
+                     children: [_jsxs(Link, { to: "/", className: "inline-flex items-center gap-2 text-lg font-extrabold text-forest", children: [_jsx("img", { src: brandLogo, alt: "", className: "size-11 shrink-0 rounded-full bg-white object-contain ring-1 ring-black/10" }), config.brand] }), _jsx("nav", { className: "hidden gap-8 md:flex", children: links }),
                          _jsxs("div", { className: "flex items-center", children: [_jsxs(Link, 
                             { to: "/cart", "aria-label": `Cart, ${count} items`, 
                             className: "relative grid size-11 place-items-center",
@@ -34,7 +34,7 @@ export default function Layout() {
                                            _jsx("main", { className: "flex-1", children: _jsx(Outlet, {}) }), _jsxs("footer", 
                                             { className: "mt-16 bg-[#000000] pt-10 pb-24 text-cream", 
                                                 children: [_jsxs("div", { className: "wrap grid gap-8 text-sm sm:grid-cols-3", 
-            children: [_jsxs("div", { children: [_jsx("p", { className: "text-lg font-extrabold", 
+            children: [_jsxs("div", { children: [_jsx("img", { src: brandLogo, alt: "FloffyBonny logo", className: "mb-3 size-16 rounded-full bg-white object-contain" }), _jsx("p", { className: "text-lg font-extrabold", 
          children: "FloffyBonny!" }), _jsx("p", { className: "mt-2 text-cream/70", 
                                                             children: "FloffyBonny is an online gadget store with the goal of removing the burden of high costs when buying new accessories." }), _jsx("p", { className: "mt-2 text-cream/70", children: "We are inventing new ways to make accessory shopping fun while cutting costs and making the accessories you love more affordable." }), _jsx("p", { className: "mt-3 font-extrabold text-white", children: "Shop quality. Spend less. More fun." })] }), _jsx("div", { className: "flex flex-col gap-2", children: policies.map(([to, l]) => _jsx(Link, { to: to, children: l }, to)) }), _jsxs("div", { className: "flex flex-col gap-2", children: [_jsxs("a", { href: waLink(`Hello ${config.brand}, I have a question.`), target: "_blank", rel: "noreferrer", className: footerContactClass, children: [_jsx(MessageCircle, { size: 17, "aria-hidden": true, className: footerIconClass }), "WhatsApp us"] }), config.email && _jsxs("a", { href: `mailto:${config.email}`, className: footerContactClass, children: [_jsx(Mail, { size: 17, "aria-hidden": true, className: footerIconClass }), config.email] }), Object.entries(config.social).filter(([, u]) => u).map(([n, u]) => _jsx("a", { href: u, target: "_blank", rel: "noreferrer", children: n }, n))] })] }), _jsxs("p", { className: "wrap mt-8 text-xs text-cream/50", children: ["\u00A9 ", new Date().getFullYear(), " ", config.brand] })] }), !['/cart', '/checkout', '/admin'].includes(pathname) && !pathname.startsWith('/products/') && (_jsx("a", { href: waLink(`Hello ${config.brand}, I have a question.`), target: "_blank", rel: "noreferrer", "aria-label": "Chat on WhatsApp", className: "fixed right-4 bottom-4 z-30 grid size-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-lg", children: _jsx(MessageCircle, {}) }))] }));
 }

@@ -1,3 +1,4 @@
+import brandLogo from '../assets/floffybonny-logo.jpeg';
 import { jsx as _jsx, jsxs as _jsxs } from 'react/jsx-runtime';
 import { config } from '../config';
 import { waLink, useTitle } from '../lib';
@@ -29,6 +30,7 @@ export default function Info({ page }) {
   if (page === 'about') {
     return (
       <div className="wrap max-w-2xl py-10">
+        <img src={brandLogo} alt="FloffyBonny logo" className="mb-6 w-40 rounded-2xl bg-white object-contain sm:w-48" />
         <h1 className="h1">Welcome to FloffyBonny!</h1>
         <p className="mt-6">FloffyBonny is an online gadget store with the goal of removing the burden of high costs when buying new accessories.</p>
         <p className="mt-4">We are inventing new ways to make accessory shopping fun while cutting costs and making the accessories you love more affordable.</p>
