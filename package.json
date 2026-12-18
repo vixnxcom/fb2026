@@ -23,5 +23,8 @@
     "tailwindcss": "^4.3.5",
     "vite": "^6.4.6"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  }
 }
