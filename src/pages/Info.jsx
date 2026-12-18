@@ -1,4 +1,4 @@
-import brandLogo from '../assets/floffybonny-logo.jpeg';
+import brandLogo from '../assets/floffybonny-logo-v3.png';
 import { jsx as _jsx, jsxs as _jsxs } from 'react/jsx-runtime';
 import { config } from '../config';
 import { waLink, useTitle } from '../lib';
