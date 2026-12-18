@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @theme {
-  --color-forest: #17251D; --color-cream: #F6F5EF; --color-sage: #A7B7A6; --color-ink: #000000; --color-magenta: #ec0082;
+  --color-forest: #17251D; --color-cream: #F7F7F7; --color-sage: #A7B7A6; --color-ink: #000000; --color-magenta: #ec0082;
   --font-sans: "Manrope", system-ui, sans-serif;
 }
 body { @apply bg-cream text-ink font-sans antialiased; }
@@ -16,9 +16,21 @@ body { @apply bg-cream text-ink font-sans antialiased; }
   .h2 { @apply text-2xl font-extrabold tracking-tight text-forest; }
 }
 
-.delivery-marquee { overflow: hidden; }
-.delivery-marquee-track { display: flex; width: max-content; animation: delivery-marquee-scroll 24s linear infinite; }
-.delivery-marquee-group { display: flex; flex: none; align-items: center; gap: 0.8rem; padding-right: 1.6rem; white-space: nowrap; font-size: 0.8rem; font-weight: 700; color: var(--color-cream); }
+.delivery-marquee { position: relative; overflow: hidden; }
+.delivery-marquee-track { display: flex; width: max-content; animation: delivery-marquee-scroll 24s linear infinite; will-change: transform; }
+.delivery-marquee-group { display: flex; flex: 0 0 auto; align-items: center; gap: 0.8rem; padding-right: 1.6rem; white-space: nowrap; font-size: 0.8rem; font-weight: 700; color: var(--color-cream); }
+.delivery-marquee-message { display: inline-flex; align-items: center; gap: 0.8rem; }
 .delivery-marquee-dot { width: 0.35rem; height: 0.35rem; flex: none; border-radius: 9999px; background: #e80082; }
-@keyframes delivery-marquee-scroll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .delivery-marquee-track { animation: none; } }
+@keyframes delivery-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.delivery-motion-toggle { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .delivery-marquee-track { animation: none; will-change: auto; width: auto; }
+  .delivery-marquee-track:not(.is-playing) .delivery-marquee-group { flex-wrap: wrap; white-space: normal; }
+  .delivery-marquee-track:not(.is-playing) .delivery-marquee-group + .delivery-marquee-group { display: none; }
+  .delivery-marquee-track.is-playing { animation: delivery-marquee-scroll 24s linear infinite; will-change: transform; width: max-content; }
+  .delivery-motion-toggle { display: block; margin-top: 0.5rem; color: var(--color-cream); font-size: 0.75rem; text-decoration: underline; }
+}
+.offer-announcement { background: linear-gradient(105deg, #000000 0%, #210013 55%, #480028 100%); }

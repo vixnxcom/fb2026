@@ -19,7 +19,7 @@ export default function Layout() {
     const links = nav.map(([to, label]) => (_jsx(NavLink, { to: to, className: ({ isActive }) => `py-2 text-sm font-bold ${isActive ? 'text-forest underline underline-offset-8' : 'text-ink/70'}`, children: label }, to)));
     return (_jsxs("div", { className: "flex min-h-dvh flex-col", 
         children: [config.announcement && _jsx("p", 
-            { className: "bg-forest px-4 py-2 text-center text-xs font-medium text-cream", children: config.announcement }),
+            { className: "offer-announcement px-4 py-2 text-center text-xs font-medium text-white", children: config.announcement }),
              _jsxs("header", { className: "sticky top-0 z-20 border-b border-forest/10 bg-cream/95 backdrop-blur",
                  children: [_jsxs("div", { className: "wrap flex h-16 items-center justify-between",
                      children: [_jsxs(Link, { to: "/", className: "inline-flex items-center gap-2 text-lg font-extrabold text-forest", children: [_jsx("img", { src: brandLogo, alt: "", className: "size-11 shrink-0 rounded-full bg-white object-contain ring-1 ring-black/10" }), config.brand] }), _jsx("nav", { className: "hidden gap-8 md:flex", children: links }),
