@@ -4,7 +4,7 @@ import { waLink, useTitle } from '../lib';
 
 // Draft policy wording: confirm business-specific terms before launch.
 const pages = {
-  about: ['About us', [['Who we are', `${config.brand} is a Nigerian gadget retail brand, starting with a 4-in-1 OTG flash drive in three capacities.`]]],
+  about: ['About us', []],
   contact: ['Contact us', [['WhatsApp', 'The quickest way to reach us about products, orders and delivery.']]],
   faq: ['Frequently asked questions', [
     ['Do I need an account?', 'No. You can order as a guest.'],
@@ -26,6 +26,16 @@ export const infoKeys = Object.keys(pages);
 export default function Info({ page }) {
   const [title, sections] = pages[page];
   useTitle(title);
+  if (page === 'about') {
+    return (
+      <div className="wrap max-w-2xl py-10">
+        <h1 className="h1">Welcome to FloffyBonny!</h1>
+        <p className="mt-6">FloffyBonny is an online gadget store with the goal of removing the burden of high costs when buying new accessories.</p>
+        <p className="mt-4">We are inventing new ways to make accessory shopping fun while cutting costs and making the accessories you love more affordable.</p>
+        <p className="mt-6 font-extrabold text-forest">Shop quality. Spend less. More fun.</p>
+      </div>
+    );
+  }
   return (
     <div className="wrap max-w-2xl py-10">
       <h1 className="h1">{title}</h1>
@@ -34,3 +44,4 @@ export default function Info({ page }) {
     </div>
   );
 }
+

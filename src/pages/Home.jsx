@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Play } from 'lucide-react';
+import { CheckCircle2, Play } from 'lucide-react';
 import { products } from '../catalog';
 import { config } from '../config';
 import { waLink, useTitle } from '../lib';
@@ -105,11 +105,23 @@ export default function Home() {
       <section className="wrap mt-14">
         <h2 className="h2">Why shop with us</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-          <li>✓ Order directly on WhatsApp</li>
-          <li>✓ Same-day delivery in Abuja; next-day shipping elsewhere in Nigeria</li>
-          <li>✓ Help before and after you order</li>
+          {[
+            'Quality you can trust',
+            'Our rates are much cheaper than anywhere else',
+            'Order directly on WhatsApp',
+            'Same-day delivery in Abuja; next-day shipping elsewhere in Nigeria',
+          ].map((benefit) => (
+            <li key={benefit} className="flex items-start gap-2">
+              <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-green-600" aria-hidden="true" />
+              <span>{benefit}</span>
+            </li>
+          ))}
         </ul>
       </section>
     </>
   );
 }
+
+
+
+
