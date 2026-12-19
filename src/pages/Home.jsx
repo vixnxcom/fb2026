@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { products } from '../catalog';
 import { config } from '../config';
 import { waLink, useTitle } from '../lib';
-import { ProductCard, ProductImage } from '../ui';
+import { ProductCard } from '../ui';
+import HeroCarousel from '../HeroCarousel';
 import { capacity, connect, transfer, affordable, four, convenient, portable, size, otgVideo, videoThumbnail } from '../assets/index.js';
 
 const benefits = [
@@ -45,7 +46,7 @@ export default function Home() {
           </div>
 
         </div>
-        <ProductImage product={product} image={product.heroImage} />
+        <HeroCarousel />
       </section>
 
       <section className="wrap grid items-center gap-8 py-8 md:grid-cols-2">

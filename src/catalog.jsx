@@ -1,8 +1,8 @@
 import { paymentVariants } from '../shared/pricing.js';
 import heroImage from './assets/hero.jpeg';
-import pinkImage from './assets/pink256.webp';
-import silverImage from './assets/silver1tb.webp';
-import goldImage from './assets/gold2tb.webp';
+import pinkImage from './assets/pink256.jpeg';
+import silverImage from './assets/silver1tb.jpeg';
+import goldImage from './assets/gold2tb.jpeg';
 
 const variantImages = {
   'OTG-4IN1-256': pinkImage,

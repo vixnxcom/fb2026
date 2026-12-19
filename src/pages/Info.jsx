@@ -10,7 +10,7 @@ const pages = {
   faq: ['Frequently asked questions', [
     ['Do I need an account?', 'No. You can order as a guest.'],
     ['How do I pay?', 'Choose Order on WhatsApp to send an order for confirmation, or choose Pay on website to pay through Paystack. The online payment covers the product subtotal; delivery charges are confirmed separately.'],
-    ['Will it work with my device?', 'Send us your device model before ordering and we will check.'],
+    ['Will it work with my device?', 'It is compatible with all devices - PC, Apple and Android .'],
   ]],
   'shipping-policy': ['Delivery policy', [['Delivery times and fees', 'Same-day delivery is available for Abuja residents. Next-day shipping is available for customers elsewhere within Nigeria. Website payment covers products; delivery fees are confirmed separately.']]],
   'returns-policy': ['Returns and refunds', [['Before you pay', 'Our full returns and warranty terms are being finalised. Ask us for the terms that apply to your order before you pay.']]],
@@ -32,8 +32,8 @@ export default function Info({ page }) {
       <div className="wrap max-w-2xl py-10">
         <img src={brandLogo} alt="FloffyBonny logo" className="mb-6 w-40 rounded-2xl bg-white object-contain sm:w-48" />
         <h1 className="h1">Welcome to FloffyBonny!</h1>
-        <p className="mt-6">FloffyBonny is an online gadget store with the goal of removing the burden of high costs when buying new accessories.</p>
-        <p className="mt-4">We are inventing new ways to make accessory shopping fun while cutting costs and making the accessories you love more affordable.</p>
+        <p className="mt-6">FloffyBonny is a high-end online gadget store with the goal of removing the burden of exorbitant prices when buying new accessories without compromising on good quality, durability and efficiency.</p>
+        <p className="mt-4">We are inventing new ways to make accessory shopping fun while maintaining value, cutting costs and making the accessories you love more affordable.</p>
         <p className="mt-6 font-extrabold text-forest">Shop quality. Spend less. More fun.</p>
       </div>
     );

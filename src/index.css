@@ -32,3 +32,14 @@ body { @apply bg-cream text-ink font-sans antialiased; }
   .delivery-marquee-track .delivery-marquee-group + .delivery-marquee-group { display: none; }
 }
 .offer-announcement { background: linear-gradient(105deg, #000000 0%, #210013 55%, #480028 100%); }
+
+.hero-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 1rem;
+}
+.hero-carousel-track::-webkit-scrollbar { display: none; }
+.hero-carousel-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
